@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.Domain.Reservation;
+import tn.esprit.autoloc.Dto.ReservationResponseDto;
 import tn.esprit.autoloc.Services.IReservation;
 
 import java.util.List;
@@ -33,7 +34,7 @@ public class ReservationController {
     }
 
     @GetMapping
-    public List<Reservation> getAllReservations() {
+    public List<ReservationResponseDto> getAllReservations() {
         return reservationService.getAllReservations();
     }
 
@@ -41,4 +42,12 @@ public class ReservationController {
     public Reservation getReservationById(@PathVariable Long id) {
         return reservationService.getReservationById(id);
     }
+
+    @GetMapping("/client/{idClient}")
+    public List<ReservationResponseDto> getReservationsByClient(
+            @PathVariable Long idClient) {
+
+        return reservationService.getReservationsByClient(idClient);
+    }
+
 }

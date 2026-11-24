@@ -24,16 +24,16 @@ public class Client {
     @Column(nullable = false, length = 50)
     private String prenom;
 
-    @Column(nullable = false, unique = true, length = 100)
+    @Column()
     private String email;
 
-    @Column(nullable = false, length = 20)
+    @Column()
     private String telephone;
 
-    @Column(nullable = false, unique = true, length = 30)
+    @Column()
     private String numPermis;
 
-    @Column(nullable = false)
+    @Column()
     private LocalDate dateInscription;
 
     @ToString.Exclude
