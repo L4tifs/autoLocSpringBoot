@@ -9,4 +9,5 @@ public interface IAgence {
     void deleteAgence(Long id);
     List<Agence> getAllAgences();
     Agence getAgenceById(Long id);
+    List<Agence> getAgencesByVille(String ville);
 }

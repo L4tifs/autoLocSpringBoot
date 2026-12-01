@@ -3,9 +3,7 @@ package tn.esprit.autoloc.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import tn.esprit.autoloc.Domain.Vehicule;
-import tn.esprit.autoloc.Domain.Agence;
-import tn.esprit.autoloc.Domain.Equipement;
+import tn.esprit.autoloc.Domain.*;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
@@ -103,5 +101,33 @@ public class VehiculeServiceImpl implements IVehicule {
         }
 
         return vehiculeRepository.save(vehicule);
+    }
+    @Override
+    public List<Vehicule> getVehiculesByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    // Scénario 2 : Recherche par catégorie
+    @Override
+    public List<Vehicule> getVehiculesByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    // Scénario 3 : Recherche par statut
+    @Override
+    public List<Vehicule> getVehiculesByStatut(StatutVehicule statut) {
+        return vehiculeRepository.findByStatut(statut);
+    }
+
+    // Scénario 5 : Marque contenant un texte
+    @Override
+    public List<Vehicule> getVehiculesByMarqueContaining(String marque) {
+        return vehiculeRepository.findByMarqueContaining(marque);
+    }
+
+    // Scénario 6 : Modèle commençant par un texte
+    @Override
+    public List<Vehicule> getVehiculesByModeleStartingWith(String modele) {
+        return vehiculeRepository.findByModeleStartingWith(modele);
     }
 }

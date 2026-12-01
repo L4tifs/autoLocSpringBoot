@@ -41,4 +41,11 @@ public class AgenceController {
     public Agence getAgenceById(@PathVariable Long id) {
         return agenceService.getAgenceById(id);
     }
+
+    // Scenario 4 : Rechercher les agences par ville
+    @GetMapping("/ville/{ville}")
+    public List<Agence> getAgencesByVille(@PathVariable String ville) {
+        return agenceService.getAgencesByVille(ville);
+    }
+
 }

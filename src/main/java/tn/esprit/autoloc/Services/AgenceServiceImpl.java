@@ -37,4 +37,8 @@ public class AgenceServiceImpl implements IAgence {
     public Agence getAgenceById(Long id) {
         return agenceRepository.findById(id).orElse(null);
     }
+    @Override
+    public List<Agence> getAgencesByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
 }
