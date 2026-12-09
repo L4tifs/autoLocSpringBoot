@@ -130,4 +130,16 @@ public class VehiculeServiceImpl implements IVehicule {
     public List<Vehicule> getVehiculesByModeleStartingWith(String modele) {
         return vehiculeRepository.findByModeleStartingWith(modele);
     }
+
+    // ===== Atelier JPQL =====
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
 }

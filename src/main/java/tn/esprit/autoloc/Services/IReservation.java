@@ -19,4 +19,7 @@ public interface IReservation {
     Reservation getReservationById(Long id);
 
     List<ReservationResponseDto> getReservationsByClient(Long idClient);
+
+    // ===== Atelier JPQL =====
+    List<Object[]> countReservationsByClient();
 }

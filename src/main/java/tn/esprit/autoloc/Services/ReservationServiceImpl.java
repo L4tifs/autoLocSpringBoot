@@ -50,8 +50,14 @@ public class ReservationServiceImpl implements IReservation {
     public List<ReservationResponseDto> getReservationsByClient(Long idClient) {
 
         List<Reservation> reservations =
-                reservationRepository.findByClient_IdClient(idClient);
+                reservationRepository.getReservationsByClient(idClient); // requete JPQL
 
         return reservationMapper.toResponseDtoList(reservations);
+    }
+
+    // ===== Atelier JPQL =====
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
     }
 }

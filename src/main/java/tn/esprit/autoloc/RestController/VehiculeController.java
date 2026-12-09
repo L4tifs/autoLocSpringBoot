@@ -103,4 +103,18 @@ public class VehiculeController {
         return vehiculeService.getVehiculesByModeleStartingWith(modele);
     }
 
+    // ===== Atelier JPQL =====
+
+    @Operation(description = "Afficher les vehicules d'une agence donnee")
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @Operation(description = "Compter le nombre de vehicules de chaque agence")
+    @GetMapping("/count-par-agence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
+
 }

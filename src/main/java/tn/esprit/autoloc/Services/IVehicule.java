@@ -33,4 +33,8 @@ public interface IVehicule {
 
     // Scénario 6 : Recherche par modèle commençant par un texte
     List<Vehicule> getVehiculesByModeleStartingWith(String modele);
+
+    // ===== Atelier JPQL =====
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+    List<Object[]> countVehiculesByAgence();
 }

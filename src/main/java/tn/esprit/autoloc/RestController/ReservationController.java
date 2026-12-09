@@ -50,4 +50,11 @@ public class ReservationController {
         return reservationService.getReservationsByClient(idClient);
     }
 
+    // ===== Atelier JPQL =====
+    @Operation(description = "Compter le nombre de reservations de chaque client")
+    @GetMapping("/count-par-client")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
+    }
+
 }
